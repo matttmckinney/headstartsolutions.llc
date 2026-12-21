@@ -217,7 +217,7 @@ section.block{padding:100px 0;position:relative;z-index:1}
 .form .btn[disabled]{opacity:.6;cursor:progress}
 .form .hp{display:none}
 .form-status{font-size:15px;min-height:1.4em}
-.form-status.ok{color:var(--g700);font-weight:600}
+.form-status.ok{color:var(--g700);font-weight:600;background:var(--g50);padding:14px 16px;border-radius:14px}
 .form-status.err{color:#b03a2e}
 @media (max-width:600px){.form .row2{grid-template-columns:1fr}}
 footer{background:var(--g900);color:rgba(255,255,255,.75);padding:60px 0 34px;margin-top:70px;font-size:14px}
