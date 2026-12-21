@@ -84,7 +84,8 @@
   // contact form -> FormSubmit (formsubmit.co), which emails each request to Matt. No account or key:
   // the very first request sends Matt a one-time "activate this form" email; after he clicks it,
   // every request arrives in his inbox as a notification.
-  const FORM_TO = 'matt.mckinney@headstartsolutions.llc';
+  // FormSubmit alias for matt.mckinney@headstartsolutions.llc (keeps the address out of the page source).
+  const FORM_TO = '79609ecf6a40ebf6517cffdc3b585292';
   const form = document.getElementById('book');
   if (form && form.tagName === 'FORM') {
     const status = form.querySelector('.form-status'), btn = form.querySelector('button[type=submit]');
