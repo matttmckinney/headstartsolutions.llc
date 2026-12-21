@@ -81,5 +81,34 @@
   }));
   addEventListener('pageshow', () => document.body.classList.remove('leaving'));
 
+  // contact form -> Web3Forms, which emails each request to the inbox the key was created with.
+  // Get a free key at https://web3forms.com (enter matt.mckinney@headstartsolutions.llc) and paste it here.
+  const WEB3FORMS_KEY = '';
+  const form = document.getElementById('book');
+  if (form && form.tagName === 'FORM') {
+    const status = form.querySelector('.form-status'), btn = form.querySelector('button[type=submit]');
+    const say = (msg, cls) => { status.textContent = msg; status.className = 'form-status ' + (cls || ''); };
+    const mailto = fd => 'mailto:matt.mckinney@headstartsolutions.llc?subject=' + encodeURIComponent('Strategy call request from ' + fd.get('name')) +
+      '&body=' + encodeURIComponent(`Name: ${fd.get('name')}\nEmail: ${fd.get('email')}\nOrganization: ${fd.get('organization')}\nInterested in: ${fd.get('interest')}\n\n${fd.get('message')}`);
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      let ok = true;
+      form.querySelectorAll('[required]').forEach(f => { const bad = !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value)); f.classList.toggle('invalid', bad); if (bad) ok = false; });
+      if (!ok) return say('Please fill in your name, a valid email, and a short message.', 'err');
+      const fd = new FormData(form);
+      if (!WEB3FORMS_KEY) { location.href = mailto(fd); return say('Opening your email app with your message filled in.', 'ok'); }
+      fd.append('access_key', WEB3FORMS_KEY);
+      btn.disabled = true; say('Sending…');
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', {method: 'POST', body: fd, headers: {Accept: 'application/json'}});
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.success) throw new Error(j.message || (j.body && j.body.message) || 'Request failed');
+        form.reset(); say("Thanks! Your request is on its way. We'll be in touch shortly.", 'ok');
+      } catch (err) {
+        say('Something went wrong sending your request. Please email matt.mckinney@headstartsolutions.llc instead.', 'err');
+      } finally { btn.disabled = false; }
+    });
+  }
+
   document.querySelectorAll('.yr').forEach(el => el.textContent = new Date().getFullYear());
 })();

@@ -25,4 +25,3 @@ python3 -m http.server 8000
 
 ## Still to add
 
-- Headshots for Kassim and Josh (their cards show initials)

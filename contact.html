@@ -26,17 +26,33 @@
 <section class="page page-head"><div class="fluid"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div><div class="wrap">
 <div class="eyebrow r">Contact</div><h1 class="split">Let's <span class="grad">Talk</span></h1><p class="lede r d2">Tell us where you are and where you want to be. We'll help you map out how to get there.</p></div></section>
 <section class="block" style="padding-top:0"><div class="wrap contact-grid">
-  <div class="stat r" id="book"><div class="ring"></div><div class="ring small"></div>
+  <div class="stat r"><div class="ring"></div><div class="ring small"></div>
     <span class="eyebrow" style="color:var(--g300)">Free · 30 minutes</span>
     <h2 style="color:#fff;margin-top:14px">Strategy Call</h2>
-    <p>A complimentary conversation about what you're working on and how we can help you move it forward.</p>
-    <div class="btns"><a class="btn" style="background:#fff;color:var(--g700)" href="mailto:matt.mckinney@headstartsolutions.llc?subject=Free%2030-minute%20strategy%20call">Request a Time <span class="arr">→</span></a></div>
-    </div>
-  <div class="contact-card r d1">
-    <span class="label">Email</span><a class="big" href="mailto:matt.mckinney@headstartsolutions.llc">matt.mckinney@headstartsolutions.llc</a>
-    <span class="label" style="margin-top:14px">Services</span>
-    <ul class="list" style="margin-top:0"><li>Project Management Redefined</li><li>Program Evaluation</li><li>Organizational &amp; Process Improvement</li></ul>
+    <p>A complimentary conversation about what you're working on and how we can help you move it forward. Send us a note and we'll reply to set up a time.</p>
+    <div class="contact-alt"><span>Prefer email?</span><a href="mailto:matt.mckinney@headstartsolutions.llc">matt.mckinney@headstartsolutions.llc</a></div>
   </div>
+  <form class="contact-card form r d1" id="book" novalidate>
+    <input type="hidden" name="subject" value="New strategy call request from headstartsolutions.llc">
+    <input type="hidden" name="from_name" value="Head Start Solutions website">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+    <div class="row2">
+      <label>Name<input id="f-name" name="name" required autocomplete="name"></label>
+      <label>Email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+    </div>
+    <label>Organization<input id="f-org" name="organization" autocomplete="organization"></label>
+    <label>I'm interested in
+      <select id="f-topic" name="interest">
+        <option>Free 30-minute strategy call</option>
+        <option>Project Management Redefined</option>
+        <option>Program Evaluation</option>
+        <option>Organizational &amp; Process Improvement</option>
+        <option>Something else</option>
+      </select></label>
+    <label>How can we help?<textarea id="f-msg" name="message" rows="5" required placeholder="Tell us a little about your project and a few times that work for you."></textarea></label>
+    <button class="btn" type="submit">Send Request <span class="arr">→</span></button>
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
 </div></section>
 </main>
 <footer><div class="wrap">

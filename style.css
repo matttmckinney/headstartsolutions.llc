@@ -203,6 +203,23 @@ section.block{padding:100px 0;position:relative;z-index:1}
 .contact-card a.big{font:700 clamp(17px,2vw,23px) var(--display);color:var(--g700);word-break:break-all;border-bottom:2px solid var(--g100);padding-bottom:6px;transition:border-color .3s;align-self:flex-start}
 .contact-card a.big:hover{border-color:var(--g300)}
 
+.contact-alt{margin-top:28px;display:grid;gap:4px;font-size:14px}
+.contact-alt span{opacity:.7}
+.contact-alt a{font:600 16px var(--display);color:#fff;word-break:break-all;border-bottom:1px solid rgba(255,255,255,.3);align-self:start;justify-self:start}
+.form{gap:16px}
+.form label{display:grid;gap:7px;font:600 13px var(--display);color:var(--g700)}
+.form input,.form select,.form textarea{font:400 16px var(--sans);color:var(--ink);background:var(--g50);border:1.5px solid transparent;border-radius:14px;padding:13px 15px;width:100%;transition:border-color .2s,background .2s,box-shadow .2s}
+.form textarea{resize:vertical;min-height:120px}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;background:#fff;border-color:var(--g500);box-shadow:0 0 0 4px rgba(140,198,63,.2)}
+.form .invalid{border-color:#c0392b;background:#fff}
+.form .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form .btn{justify-self:start;align-self:flex-start;border:0;cursor:pointer;margin-top:4px}
+.form .btn[disabled]{opacity:.6;cursor:progress}
+.form .hp{display:none}
+.form-status{font-size:15px;min-height:1.4em}
+.form-status.ok{color:var(--g700);font-weight:600}
+.form-status.err{color:#b03a2e}
+@media (max-width:600px){.form .row2{grid-template-columns:1fr}}
 footer{background:var(--g900);color:rgba(255,255,255,.75);padding:60px 0 34px;margin-top:70px;font-size:14px}
 footer .top{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.12)}
 footer img{height:46px;display:block}
