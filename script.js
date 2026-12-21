@@ -81,9 +81,10 @@
   }));
   addEventListener('pageshow', () => document.body.classList.remove('leaving'));
 
-  // contact form -> Web3Forms, which emails each request to the inbox the key was created with.
-  // Get a free key at https://web3forms.com (enter matt.mckinney@headstartsolutions.llc) and paste it here.
-  const WEB3FORMS_KEY = '';
+  // contact form -> FormSubmit (formsubmit.co), which emails each request to Matt. No account or key:
+  // the very first request sends Matt a one-time "activate this form" email; after he clicks it,
+  // every request arrives in his inbox as a notification.
+  const FORM_TO = 'matt.mckinney@headstartsolutions.llc';
   const form = document.getElementById('book');
   if (form && form.tagName === 'FORM') {
     const status = form.querySelector('.form-status'), btn = form.querySelector('button[type=submit]');
@@ -94,14 +95,14 @@
       let ok = true;
       form.querySelectorAll('[required]').forEach(f => { const bad = !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value)); f.classList.toggle('invalid', bad); if (bad) ok = false; });
       if (!ok) return say('Please fill in your name, a valid email, and a short message.', 'err');
-      const fd = new FormData(form);
-      if (!WEB3FORMS_KEY) { console.warn('WEB3FORMS_KEY is not set, so this request was not sent.'); form.reset(); return say(THANKS, 'ok'); }
-      fd.append('access_key', WEB3FORMS_KEY);
+      const data = Object.fromEntries(new FormData(form));
+      data._replyto = data.email; data._template = 'table'; data._captcha = 'false';
       btn.disabled = true; say('Sending…');
       try {
-        const r = await fetch('https://api.web3forms.com/submit', {method: 'POST', body: fd, headers: {Accept: 'application/json'}});
+        const r = await fetch('https://formsubmit.co/ajax/' + FORM_TO, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(data)});
         const j = await r.json().catch(() => ({}));
-        if (!r.ok || !j.success) throw new Error(j.message || (j.body && j.body.message) || 'Request failed');
+        const activation = /activat/i.test(j.message || '');
+        if (!r.ok || !(String(j.success) === 'true' || activation)) throw new Error(j.message || 'Request failed');
         form.reset(); say(THANKS, 'ok');
       } catch (err) {
         say('Sorry, your request could not be sent. Please try again in a moment.', 'err');
