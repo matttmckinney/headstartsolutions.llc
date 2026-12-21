@@ -25,4 +25,3 @@ python3 -m http.server 8000
 ## Still to add
 
 - Team headshots (the team cards currently show initials)
-- Recent Clients logos (placeholders on the home page)
