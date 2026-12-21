@@ -91,7 +91,8 @@
     const status = form.querySelector('.form-status'), btn = form.querySelector('button[type=submit]');
     const say = (msg, cls) => { status.textContent = msg; status.className = 'form-status ' + (cls || ''); };
     const params = new URLSearchParams(location.search);
-    if (params.get('tool') === 'trace') { const sel = form.querySelector('[name=interest]'); sel.value = 'TRACE Framework'; }
+    const tool = {trace: 'TRACE Framework', pm: 'PM & Budget Manager'}[params.get('tool')];
+    if (tool) form.querySelector('[name=interest]').value = tool;
     const THANKS = "Thanks for reaching out! Matt will follow up with you shortly.";
     form.addEventListener('submit', async e => {
       e.preventDefault();
