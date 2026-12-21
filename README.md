@@ -10,7 +10,8 @@ Redesign of [headstartsolutions.llc](https://www.headstartsolutions.llc): a ligh
 | `team.html` | Meet The Team |
 | `expertise.html` | Expertise |
 | `services.html` | Services (Project Management Redefined, Program Evaluation, Organizational & Process Improvement) |
-| `contact.html` | Contact |
+| `contact.html` | Contact (free 30-minute strategy call) |
+| `matt.html`, `kassim.html`, `josh.html` | Full team bios |
 
 Shared styles are in `style.css`, the animations are in `script.js`, and the logos are in `img/`.
 
@@ -24,4 +25,4 @@ python3 -m http.server 8000
 
 ## Still to add
 
-- Team headshots (the team cards currently show initials)
+- Headshots for Kassim and Josh (their cards show initials)

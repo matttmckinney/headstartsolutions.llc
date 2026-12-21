@@ -179,6 +179,23 @@ section.block{padding:100px 0;position:relative;z-index:1}
 .more span{transition:transform .3s}
 .person:hover .more span{transform:translateX(4px)}
 
+/* bio pages */
+.bio-head{padding-bottom:40px}
+.back{display:inline-block;font:600 14px var(--display);color:var(--g700);margin-bottom:34px;transition:transform .3s var(--ease)}
+.back:hover{transform:translateX(-4px)}
+.bio{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:56px;align-items:start}
+.bio-side{position:sticky;top:100px}
+.bio-side .person{box-shadow:0 30px 60px -32px rgba(11,74,46,.35)}
+.bio-side .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:13px;font-weight:500;padding:8px 14px;border-radius:999px;background:var(--card);color:var(--g700);box-shadow:inset 0 0 0 1px var(--line)}
+.bio-main h1{font-size:clamp(40px,5.4vw,72px)}
+.bio-main .lede{margin-top:18px}
+.bio-text{margin-top:34px;display:grid;gap:18px;max-width:700px}
+.bio-text p{font-size:17px;line-height:1.75;color:#33463b}
+.bio-text p:first-child::first-letter{font:800 3.4em/.9 var(--display);float:left;margin:6px 10px 0 0;color:var(--g500)}
+#book{scroll-margin-top:110px}
+@media (max-width:960px){.bio{grid-template-columns:1fr;gap:32px}.bio-side{position:static;max-width:420px}}
+
 /* contact */
 .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
 .contact-card{background:var(--card);border-radius:32px;padding:46px;display:flex;flex-direction:column;gap:18px;justify-content:center}
