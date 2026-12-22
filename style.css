@@ -328,6 +328,19 @@ section.block{padding:100px 0;position:relative;z-index:1}
 .te-sign span::before{content:"✓ "}
 @media (max-width:520px){.te-week{grid-template-columns:minmax(0,1fr) repeat(5,minmax(0,28px));gap:4px}}
 @media (prefers-reduced-motion:reduce){.te-stack i{width:var(--w)}}
+/* Outcomes CRM thumbnail */
+.cr{position:relative;width:100%;max-width:470px;min-width:0;background:#fff;border-radius:20px;padding:22px 20px 24px;box-shadow:0 30px 60px -30px rgba(11,74,46,.45);transition:transform .7s var(--ease);font-size:12.5px}
+.tool:hover .cr{transform:translateY(-6px) rotate(.6deg)}
+.cr-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 34px;gap:12px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line)}
+.cr-row b{font-weight:600}
+.cr-row small{display:block;font-size:10.5px;font-weight:400;color:var(--muted)}
+.cr-row em{font-style:normal;font-weight:600;text-align:right}
+.cr-bar{height:9px;border-radius:9px;background:var(--g50);overflow:hidden}
+.cr-bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--g500),var(--g700));transition:width 1.4s var(--ease) .3s}
+.tool.in .cr-bar i{width:var(--w)}
+.cr-find{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--g50);line-height:1.5}
+.cr-find span{display:inline-block;font-size:11px;font-weight:600;color:var(--g700);background:var(--g100);border-radius:999px;padding:2px 9px;margin-right:8px}
+@media (prefers-reduced-motion:reduce){.cr-bar i{width:var(--w)}}
 
 /* bio pages */
 .bio-head{padding-bottom:40px}
