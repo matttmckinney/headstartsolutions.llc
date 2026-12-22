@@ -10,7 +10,7 @@ Redesign of [headstartsolutions.llc](https://www.headstartsolutions.llc): a ligh
 | `team.html` | Meet The Team |
 | `expertise.html` | Expertise |
 | `services.html` | Services (Project Management Redefined, Program Evaluation, Organizational & Process Improvement) |
-| `tools.html` | Tools (TRACE Framework, PM & Budget Manager, Evaluation Planner, Grant Pipeline & Award Tracker, Time & Effort Tracker, Outcomes CRM) |
+| `tools.html` | Tools (Outcomes CRM, TRACE Framework, PM & Budget Manager, Evaluation Planner, Grant Pipeline & Award Tracker, Time & Effort Tracker) |
 | `contact.html` | Contact (free 30-minute strategy call) |
 | `matt.html`, `kassim.html`, `josh.html` | Full team bios |
 
