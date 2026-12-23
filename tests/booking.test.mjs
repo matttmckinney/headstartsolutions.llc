@@ -28,6 +28,22 @@ test('busy events block times with a buffer; free and declined ones do not', () 
   assert.equal(has(w, 30, '2027-01-07 11:00'), true);
 });
 
+test('other calendars block times too, using their own replies to invitations', () => {
+  const id = 'work@example.net', other = [
+    ['2027-01-05 11:00', '2027-01-05 12:00'],
+    ['2027-01-06 11:00', '2027-01-06 12:00', {guests: {[id]: 'NO'}}],
+    ['2027-01-07 11:00', '2027-01-07 12:00', {declined: true, guests: {[id]: 'YES', 'owner@example.com': 'NO'}}],
+    ['2027-01-08 11:00', '2027-01-08 12:00', {free: true}],
+  ];
+  const w = world({alsoCheck: [id], others: {[id]: other}});
+  assert.equal(has(w, 30, '2027-01-05 11:00'), false);
+  assert.equal(has(w, 30, '2027-01-06 11:00'), true); // that calendar declined
+  assert.equal(has(w, 30, '2027-01-07 11:00'), false); // that calendar accepted
+  assert.equal(has(w, 30, '2027-01-08 11:00'), true);
+  assert.equal(w.post(guest('2027-01-05 11:00')).error, 'taken');
+  assert.equal(world({alsoCheck: ['typo@example.net']}).slots(), undefined); // a wrong address stops booking
+});
+
 test('hours stay at 9 to 5 across the spring clock change', () => {
   const w = world({now: '2027-03-10 08:00'});
   assert.equal(has(w, 30, '2027-03-12 09:00'), true);
