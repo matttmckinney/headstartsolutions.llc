@@ -377,7 +377,6 @@ section.block{padding:100px 0;position:relative;z-index:1}
 .stat .btn.light{margin-top:26px;background:#fff;color:var(--g700)}
 .stat .btn.light:hover{color:#fff}
 .form-title{font-size:28px}
-#book{scroll-margin-top:100px}
 .form{gap:16px}
 .form label{display:grid;gap:7px;font:600 13px var(--display);color:var(--g700)}
 .form input,.form select,.form textarea{font:400 16px var(--sans);color:var(--ink);background:var(--g50);border:1.5px solid transparent;border-radius:14px;padding:13px 15px;width:100%;transition:border-color .2s,background .2s,box-shadow .2s}
