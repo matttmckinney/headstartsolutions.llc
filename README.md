@@ -11,8 +11,8 @@ Redesign of [headstartsolutions.llc](https://www.headstartsolutions.llc): a ligh
 | `expertise.html` | Expertise |
 | `services.html` | Services (Project Management Redefined, Program Evaluation, Organizational & Process Improvement) |
 | `tools.html` | Tools (Outcomes CRM, TRACE Framework, PM & Budget Manager, Evaluation Planner, Grant Pipeline & Award Tracker, Time & Effort Tracker) |
-| `contact.html` | Contact (free 30-minute strategy call) |
-| `book.html` | Book a Zoom call, at `/book` (setup: [`booking/README.md`](booking/README.md)) |
+| `contact.html` | Contact (link to booking, plus a message form) |
+| `book.html` | Book a Zoom call, under Contact and at `/book` (setup: [`booking/README.md`](booking/README.md)) |
 | `matt.html`, `kassim.html`, `josh.html` | Full team bios |
 
 Shared styles are in `style.css`, the animations are in `script.js`, and the logos are in `img/`.

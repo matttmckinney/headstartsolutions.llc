@@ -18,8 +18,11 @@
       <a href="services.html#project-management">Project Management Redefined</a>
       <a href="services.html#program-evaluation">Program Evaluation</a>
       <a href="services.html#process-improvement">Organizational &amp; Process Improvement</a></div></div>
-    <a href="tools.html">Tools</a><a href="contact.html" class="on">Contact</a></div>
-  <a class="btn" href="contact.html#book">Free Consultation</a>
+    <a href="tools.html">Tools</a>
+    <div class="dd"><a href="contact.html" class="on">Contact</a><div class="dd-menu dd-end">
+      <a href="book.html">Book a Zoom Call</a>
+      <a href="contact.html#book">Send a Message</a></div></div></div>
+  <a class="btn" href="book.html">Free Consultation</a>
   <button class="menu" aria-expanded="false">Menu</button>
 </nav></div></header>
 <main>
@@ -29,11 +32,13 @@
   <div class="stat r"><div class="ring"></div><div class="ring small"></div>
     <span class="eyebrow" style="color:var(--g300)">Free · 30 minutes</span>
     <h2 style="color:#fff;margin-top:14px">Strategy Call</h2>
-    <p>A complimentary conversation about what you're working on and how we can help you move it forward. Send a request and Matt will follow up to set up a time.</p>
+    <p>A complimentary conversation about what you're working on and how we can help you move it forward. Pick a time on Matt's calendar and you'll get the Zoom link by email.</p>
+    <a class="btn light" href="book.html">Pick a Time <span class="arr">→</span></a>
     <div class="contact-alt"><span>Prefer email?</span><a href="mailto:matt.mckinney@headstartsolutions.llc">matt.mckinney@headstartsolutions.llc</a></div>
   </div>
   <form class="contact-card form r d1" id="book" novalidate>
-    <input type="hidden" name="_subject" value="New strategy call request from headstartsolutions.llc">
+    <h2 class="form-title">Send a Message</h2>
+    <input type="hidden" name="_subject" value="New message from headstartsolutions.llc">
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="row2">
       <label>Name<input id="f-name" name="name" required autocomplete="name"></label>
@@ -42,7 +47,7 @@
     <label>Organization<input id="f-org" name="organization" autocomplete="organization"></label>
     <label>I'm interested in
       <select id="f-topic" name="interest">
-        <option>Free 30-minute strategy call</option>
+        <option>General question</option>
         <option>Project Management Redefined</option>
         <option>Program Evaluation</option>
         <option>Organizational &amp; Process Improvement</option>
@@ -51,8 +56,8 @@
         <option>Custom tool or web app</option>
         <option>Something else</option>
       </select></label>
-    <label>How can we help?<textarea id="f-msg" name="message" rows="5" required placeholder="Tell us a little about your project and a few times that work for you."></textarea></label>
-    <button class="btn" type="submit">Send Request <span class="arr">→</span></button>
+    <label>How can we help?<textarea id="f-msg" name="message" rows="5" required placeholder="Tell us a little about your project."></textarea></label>
+    <button class="btn" type="submit">Send Message <span class="arr">→</span></button>
     <p class="form-status" role="status" aria-live="polite"></p>
   </form>
 </div></section>
