@@ -2,12 +2,12 @@
  * Booking service for headstartsolutions.llc/book
  *
  * Runs in Matt's Google account as an Apps Script web app. It reads the calendar to work out open
- * times, creates the Zoom meeting, and sends the calendar invitation. Setup steps: booking/README.md
+ * times and sends a calendar invitation with Matt's Zoom link. Setup steps: booking/README.md
  *
- * Zoom keys are NOT in this file. They go in Project Settings > Script Properties:
- *   ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID, ZOOM_CLIENT_SECRET
+ * Add the Zoom link only to the copy in Google. The website repository is public.
  */
 const SETTINGS = {
+  zoomLink: '',                        // paste your Zoom link between the quotes
   host: 'Matt McKinney',
   durations: [30, 60],                 // minutes
   // Bookable hours for each weekday, 24-hour clock, in the calendar's own time zone.
@@ -31,6 +31,7 @@ const MIN = 60 * 1000, DAY = 24 * 60 * MIN;
 /** The page asks for open times. Only open times leave this script, never what is on the calendar. */
 function doGet() {
   try {
+    zoomLink_(); // don't offer times until the link is set
     return reply_({slots: openSlots_(new Date())});
   } catch (err) {
     console.error(err);
@@ -61,13 +62,13 @@ function doPost(e) {
   }
 }
 
-/** Run this once from the editor: it asks for permissions and checks the calendar and the Zoom keys. */
+/** Run this once from the editor: it asks for permissions and checks the calendar and the Zoom link. */
 function checkSetup() {
   const slots = openSlots_(new Date());
   const cal = CalendarApp.getDefaultCalendar();
   console.log('Calendar OK: ' + cal.getId() + ' (' + cal.getTimeZone() + '), ' + slots[SETTINGS.durations[0]].length + ' open times');
-  zoomToken_();
-  console.log('Zoom keys OK. Emails left today: ' + MailApp.getRemainingDailyQuota());
+  console.log('Zoom link OK: ' + zoomLink_());
+  console.log('Emails left today: ' + MailApp.getRemainingDailyQuota());
 }
 
 function parse_(text) {
@@ -143,12 +144,11 @@ function book_(req, now) {
   const cal = CalendarApp.getDefaultCalendar(), tz = cal.getTimeZone();
   const end = new Date(req.start.getTime() + req.duration * MIN);
   const title = req.name + ' and ' + SETTINGS.host;
-  const zoom = createZoomMeeting_(title, req, tz);
+  const link = zoomLink_();
 
   const event = cal.createEvent(title, req.start, end, {
-    location: zoom.join_url,
-    description: 'Join the Zoom meeting: ' + zoom.join_url +
-      (zoom.password ? '\nPasscode: ' + zoom.password : '') +
+    location: link,
+    description: 'Join the Zoom meeting: ' + link +
       '\n\nNeed another time? Reply to this invitation and ' + SETTINGS.host.split(' ')[0] + ' will move it.',
     guests: req.email,
     sendInvites: true,
@@ -164,46 +164,17 @@ function book_(req, now) {
       subject: 'New booking: ' + req.name + ', ' + Utilities.formatDate(req.start, tz, 'EEE MMM d, h:mm a'),
       body: req.name + ' (' + req.email + ') booked ' + req.duration + ' minutes on ' +
         Utilities.formatDate(req.start, tz, 'EEEE, MMMM d') + ' at ' + Utilities.formatDate(req.start, tz, 'h:mm a z') + '.\n\n' +
-        'What they want to talk about:\n' + (req.notes || '(left blank)') + '\n\nZoom: ' + zoom.join_url,
+        'What they want to talk about:\n' + (req.notes || '(left blank)') + '\n\nZoom: ' + link,
     });
   } catch (err) { console.error(err); }
 
-  return {ok: true, start: req.start.toISOString(), duration: req.duration, join: zoom.join_url};
+  return {ok: true, start: req.start.toISOString(), duration: req.duration};
 }
 
-function zoomToken_() {
-  const p = PropertiesService.getScriptProperties();
-  const [account, id, secret] = ['ZOOM_ACCOUNT_ID', 'ZOOM_CLIENT_ID', 'ZOOM_CLIENT_SECRET'].map(k => {
-    const v = (p.getProperty(k) || '').trim();
-    if (!v) throw new Error('Missing script property ' + k);
-    return v;
-  });
-  return zoomFetch_('https://zoom.us/oauth/token', {
-    method: 'post',
-    headers: {Authorization: 'Basic ' + Utilities.base64Encode(id + ':' + secret)},
-    payload: {grant_type: 'account_credentials', account_id: account},
-  }).access_token;
-}
-
-function createZoomMeeting_(topic, req, tz) {
-  return zoomFetch_('https://api.zoom.us/v2/users/me/meetings', {
-    method: 'post',
-    contentType: 'application/json',
-    headers: {Authorization: 'Bearer ' + zoomToken_()},
-    payload: JSON.stringify({
-      topic: topic,
-      type: 2, // a scheduled meeting
-      start_time: req.start.toISOString().replace(/\.\d+Z$/, 'Z'),
-      duration: req.duration,
-      timezone: tz,
-    }),
-  });
-}
-
-function zoomFetch_(url, options) {
-  const res = UrlFetchApp.fetch(url, Object.assign({muteHttpExceptions: true}, options));
-  if (res.getResponseCode() >= 300) throw new Error('Zoom ' + res.getResponseCode() + ': ' + res.getContentText());
-  return JSON.parse(res.getContentText());
+function zoomLink_() {
+  const link = SETTINGS.zoomLink.trim();
+  if (!/^https:\/\/([\w-]+\.)*zoom\.(us|com)\/\S+$/.test(link)) throw new Error('Paste your Zoom link into zoomLink at the top of this script. It starts with https:// and contains zoom.us');
+  return link;
 }
 
 function reply_(data) {

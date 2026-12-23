@@ -1,7 +1,7 @@
-// Runs booking/Code.gs against stand-ins for Google and Zoom.  node --test tests/*.test.mjs
+// Runs booking/Code.gs against stand-ins for Google.  node --test tests/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {at, TZ, world} from './fake-google.mjs';
+import {at, world} from './fake-google.mjs';
 
 const guest = (start, more) => ({name: 'Dana Lee', email: 'dana@example.org', start: at(start).toISOString(), duration: 30, notes: 'Hello', ...more});
 const has = (w, d, s) => w.slots()[d].includes(at(s).toISOString());
@@ -36,17 +36,14 @@ test('hours stay at 9 to 5 across the spring clock change', () => {
   assert.equal(new Set(w.slots()[30]).size, w.slots()[30].length);
 });
 
-test('a booking creates the Zoom meeting, the invitation and the notice to the host', () => {
+test('a booking sends the invitation with the Zoom link and the notice to the host', () => {
   const w = world(), r = w.post(guest('2027-01-05 10:00', {duration: 60}));
   assert.equal(r.ok, true);
-  const [token, meeting] = w.log.zoom;
-  assert.equal(token.headers.Authorization, 'Basic ' + Buffer.from('id:sec').toString('base64'));
-  assert.equal(meeting.headers.Authorization, 'Bearer tok');
-  assert.deepEqual(JSON.parse(meeting.payload), {topic: 'Dana Lee and Matt McKinney', type: 2, start_time: '2027-01-05T15:00:00Z', duration: 60, timezone: TZ});
+  assert.doesNotMatch(JSON.stringify(r), /zoom/); // the link is only sent by email
   const [ev] = w.log.created;
   assert.equal(ev.e - ev.s, 3600000);
   assert.equal(ev.guests, 'dana@example.org'); assert.equal(ev.sendInvites, true);
-  assert.match(ev.location, /^https:\/\/zoom\.us/);
+  assert.equal(ev.location, 'https://us02web.zoom.us/j/1234567890?pwd=x'); assert.ok(ev.description.includes(ev.location));
   assert.doesNotMatch(ev.description, /Hello/); // visitor text never goes into the outgoing invitation
   assert.match(w.log.mail[0].body, /Hello/); assert.equal(w.log.mail[0].to, 'owner@example.com');
 });
@@ -77,11 +74,21 @@ test('refuses bad input', () => {
   assert.equal(w.log.created.length, 1);
 });
 
-test('if Zoom fails nothing is put on the calendar; if the notice email fails the booking stands', () => {
-  const a = world({zoomFails: true});
+test('a calendar failure is reported; if the notice email fails the booking stands', () => {
+  const a = world({calendarFails: true});
   assert.equal(a.post(guest('2027-01-05 10:00')).error, 'unavailable');
-  assert.equal(a.log.created.length, 0);
+  assert.equal(a.log.mail.length, 0);
   assert.equal(world({mailFails: true}).post(guest('2027-01-05 10:00')).ok, true);
   assert.equal(world({locked: true}).post(guest('2027-01-05 10:00')).error, 'unavailable');
-  assert.throws(() => world({props: {}}).raw.checkSetup(), /ZOOM_ACCOUNT_ID/);
+});
+
+test('no times are offered or booked until a real Zoom link is set', () => {
+  for (const zoomLink of ['', 'zoom.us/j/1', 'https://zoom.us.evil.com/j/1']) {
+    const w = world({zoomLink});
+    assert.equal(w.slots(), undefined);
+    assert.equal(w.post(guest('2027-01-05 10:00')).error, 'unavailable');
+    assert.equal(w.log.created.length, 0);
+    assert.throws(() => w.raw.checkSetup(), /zoomLink/);
+  }
+  world().raw.checkSetup();
 });

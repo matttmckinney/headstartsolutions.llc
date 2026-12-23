@@ -1,28 +1,17 @@
 # Booking page
 
-`/book` lets anyone pick a 30-minute or one-hour Zoom call. `Code.gs` runs in Matt's Google account, checks the calendar for conflicts, creates the Zoom meeting, and sends the visitor a Google Calendar invitation with the Zoom link. Matt also gets an email with what the visitor wrote.
+`/book` lets anyone pick a 30-minute or one-hour Zoom call. `Code.gs` runs in Matt's Google account, checks Google Calendar for conflicts, and sends the visitor a calendar invitation with Matt's Zoom link. Matt also gets an email with what the visitor wrote.
 
-## Set up (about 15 minutes, once)
-
-**1. Create the Zoom keys**
-
-1. Sign in at [marketplace.zoom.us](https://marketplace.zoom.us) with the Zoom account that hosts the calls.
-2. Open **Developers**, then **Build an app**, and choose **Server-to-Server OAuth app**. Name it "Booking page".
-3. Fill in the required fields under **Information**.
-4. Under **Scopes**, add `meeting:write:meeting:admin` (create a meeting for a user).
-5. Under **Activation**, activate the app. Keep the **App credentials** page open for the next part.
-
-**2. Add the script to Google**
+## Set up (about 5 minutes, once)
 
 1. Signed in to the Google account whose calendar you use, open [script.google.com](https://script.google.com) and click **New project**.
-2. Replace everything in the editor with the contents of [`Code.gs`](Code.gs) and save.
-3. Under **Project Settings**, **Script Properties**, add three properties using the values from Zoom: `ZOOM_ACCOUNT_ID`, `ZOOM_CLIENT_ID`, `ZOOM_CLIENT_SECRET`. Don't share these or put them in a file.
-4. Back in the editor, choose `checkSetup` in the toolbar and click **Run**. Approve the permissions. The log should say "Calendar OK" and "Zoom keys OK".
+2. Replace everything in the editor with the contents of [`Code.gs`](Code.gs).
+3. Near the top, paste your Zoom link between the quotes after `zoomLink`, then save. In Zoom, it's the invite link for your Personal Meeting ID or for a recurring meeting. Don't add it to this repository, which is public.
+4. Choose `checkSetup` in the toolbar and click **Run**. Approve the permissions. The log should say "Calendar OK" and "Zoom link OK".
 5. Click **Deploy**, **New deployment**, type **Web app**. Set **Execute as** to **Me** and **Who has access** to **Anyone**. Deploy and copy the web app URL.
+6. Put that URL in `API` at the top of `book.js`. It isn't a secret. Then book a test call with a different email address.
 
-**3. Connect the page**
-
-Put the web app URL in `API` at the top of `book.js`. The URL isn't a secret. Then book a test call with a different email address.
+Every call uses the same Zoom link, so turn on the **Waiting Room** in Zoom. Otherwise someone who arrives early can walk into the call before theirs.
 
 ## Change hours and limits
 
@@ -31,7 +20,7 @@ Edit `SETTINGS` at the top of the script in Google, then **Deploy**, **Manage de
 - Calendar events marked "Free" and declined events don't block times. To block a day, add a "Busy" event.
 - To check more calendars, add their ids to `alsoCheck`.
 - Bookings are capped at 10 a day in total and 2 upcoming per email address, to limit abuse.
-- Deleting or moving the calendar event tells the visitor, but doesn't change the meeting in Zoom. The Zoom link still works after a move.
+- Deleting or moving the calendar event tells the visitor. The Zoom link stays the same.
 
 ## Test
 
@@ -39,4 +28,4 @@ Edit `SETTINGS` at the top of the script in Google, then **Deploy**, **Manage de
 node --test tests/*.test.mjs
 ```
 
-This runs the real script against stand-ins for Google and Zoom.
+This runs the real script against stand-ins for Google.

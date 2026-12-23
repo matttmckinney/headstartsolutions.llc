@@ -118,8 +118,6 @@
       form.hidden = true; done.hidden = false;
       $('.done-when').textContent = full(start, length());
       $('.done-mail').textContent = `An invitation with the Zoom link is on its way to ${data.email.trim()}. If you don't see it, check your spam folder.`;
-      const a = $('.done a');
-      if (/^https:\/\//.test(res.join)) a.href = res.join; else a.hidden = true;
       return show($('.done h2'));
     }
     if (res.error === 'taken') return back('That time was just taken. Please pick another.');

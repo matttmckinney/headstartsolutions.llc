@@ -40,7 +40,6 @@ section.book-block{padding-top:0}
 .done p{margin-top:14px;line-height:1.6}
 .done-when{font:700 19px/1.5 var(--display)}
 .done-mail{color:var(--muted);overflow-wrap:anywhere}
-.done .btn{margin-top:26px}
 @media (max-width:760px){
   .booker{padding:24px 18px;border-radius:26px}
   .when{grid-template-columns:1fr;gap:26px}
