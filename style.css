@@ -35,6 +35,7 @@ header.scrolled .brand img{height:36px}
 .dd-menu{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,8px);background:var(--card);border-radius:18px;padding:8px;min-width:290px;box-shadow:0 24px 50px -18px rgba(11,74,46,.3);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease)}
 .dd:hover .dd-menu,.dd:focus-within .dd-menu{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 .dd-menu a{display:block;padding:12px 14px;border-radius:12px;font-size:14px;color:var(--ink);transition:background .2s}
+.dd-menu.dd-end{min-width:200px}
 .dd-menu a:hover{background:var(--g50);color:var(--g700)}
 .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-size:15px;font-weight:600;padding:13px 24px;border-radius:999px;background:var(--g700);color:#fff;position:relative;overflow:hidden;isolation:isolate;transition:transform .3s var(--ease),box-shadow .3s,color .3s}
 .btn::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--g500),var(--g300));transform:translateX(-101%);transition:transform .45s var(--ease);z-index:-1}
@@ -373,6 +374,9 @@ section.block{padding:100px 0;position:relative;z-index:1}
 .contact-alt{margin-top:28px;display:grid;gap:4px;font-size:14px}
 .contact-alt span{opacity:.7}
 .contact-alt a{font:600 16px var(--display);color:#fff;word-break:break-all;border-bottom:1px solid rgba(255,255,255,.3);align-self:start;justify-self:start}
+.stat .btn.light{margin-top:26px;background:#fff;color:var(--g700)}
+.stat .btn.light:hover{color:#fff}
+.form-title{font-size:28px}
 .form{gap:16px}
 .form label{display:grid;gap:7px;font:600 13px var(--display);color:var(--g700)}
 .form input,.form select,.form textarea{font:400 16px var(--sans);color:var(--ink);background:var(--g50);border:1.5px solid transparent;border-radius:14px;padding:13px 15px;width:100%;transition:border-color .2s,background .2s,box-shadow .2s}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Call | Head Start Solutions | Project Management Consulting</title>
+<meta name="description" content="Pick a time for a 30-minute or one-hour Zoom call with Matt McKinney of Head Start Solutions.">
+<meta name="theme-color" content="#0f643e">
+<link rel="icon" href="img/mark.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div class="progress"></div>
+<header><div class="wrap"><nav>
+  <a href="index.html" class="brand"><img src="img/logo.png" alt="Head Start Solutions"></a>
+  <div class="tabs"><a href="index.html">Home</a><a href="team.html">Meet The Team</a><a href="expertise.html">Expertise</a>
+    <div class="dd"><a href="services.html">Services</a><div class="dd-menu">
+      <a href="services.html#project-management">Project Management Redefined</a>
+      <a href="services.html#program-evaluation">Program Evaluation</a>
+      <a href="services.html#process-improvement">Organizational &amp; Process Improvement</a></div></div>
+    <a href="tools.html">Tools</a>
+    <div class="dd"><a href="contact.html" class="on">Contact</a><div class="dd-menu dd-end">
+      <a href="book.html">Book a Zoom Call</a>
+      <a href="contact.html#book">Send a Message</a></div></div></div>
+  <a class="btn" href="book.html">Free Consultation</a>
+  <button class="menu" aria-expanded="false">Menu</button>
+</nav></div></header>
+<main>
+<section class="page page-head book-head"><div class="fluid"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div><div class="wrap">
+<div class="eyebrow">Zoom call with Matt McKinney</div><h1>Pick a <span class="grad">Time</span></h1><p class="lede">Choose a length and a time that suits you. You'll get a calendar invitation with the Zoom link right away.</p></div></section>
+<section class="block book-block"><div class="wrap">
+  <div class="booker" id="booker">
+    <fieldset class="lengths"><legend>How long do you need?</legend>
+      <label><input type="radio" name="length" value="30" checked><span>30 minutes</span></label>
+      <label><input type="radio" name="length" value="60"><span>1 hour</span></label>
+    </fieldset>
+    <p class="book-note" role="status" aria-live="polite">Loading open times…</p>
+    <div class="when" hidden>
+      <div class="cal">
+        <div class="cal-top"><button type="button" class="cal-nav" data-move="-1" aria-label="Previous month">←</button><strong aria-live="polite"></strong><button type="button" class="cal-nav" data-move="1" aria-label="Next month">→</button></div>
+        <div class="cal-week" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+        <div class="cal-days"></div>
+        <p class="zone"></p>
+      </div>
+      <div class="times"><h2></h2><div class="time-list"></div></div>
+    </div>
+    <form class="form details" novalidate hidden>
+      <div class="chosen"><strong tabindex="-1"></strong><button type="button" class="change">Change time</button></div>
+      <div class="row2">
+        <label>Name<input name="name" required maxlength="80" autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+      </div>
+      <label>What would you like to talk about? (optional)<textarea name="notes" rows="4" maxlength="1000"></textarea></label>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Book the Call <span class="arr">→</span></button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="done" hidden><h2 tabindex="-1">You're booked</h2><p class="done-when"></p><p class="done-mail"></p></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="top"><a href="index.html"><img src="img/logo-white.png" alt="Head Start Solutions"></a>
+  <div class="fl"><a href="index.html">Home</a><a href="team.html">Meet The Team</a><a href="expertise.html">Expertise</a><a href="services.html">Services</a><a href="tools.html">Tools</a><a href="contact.html">Contact</a></div></div>
+  <div class="bottom"><span>© <span class="yr">2026</span> Head Start Solutions. All rights reserved.</span><a href="mailto:matt.mckinney@headstartsolutions.llc">matt.mckinney@headstartsolutions.llc</a></div>
+</div></footer>
+<script src="script.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

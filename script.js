@@ -16,6 +16,8 @@
     m.setAttribute('aria-expanded', o); m.textContent = o ? 'Close' : 'Menu';
   });
 
+  document.querySelector('.tabs').addEventListener('click', e => { if (e.target.closest('a') && h.classList.contains('open')) m.click(); });
+
   // split headings into words for a rising reveal
   document.querySelectorAll('.split').forEach(el => {
     const walk = node => [...node.childNodes].forEach(n => {

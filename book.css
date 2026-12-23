@@ -1,0 +1,47 @@
+/* booking page */
+.page.book-head{padding:150px 0 44px}
+section.book-block{padding-top:0}
+.booker{background:var(--card);border-radius:32px;padding:40px;max-width:940px}
+.booker [hidden]{display:none}
+.booker{scroll-margin-top:100px}
+.lengths{border:0;padding:0;margin:0 0 26px;display:flex;flex-wrap:wrap;gap:10px}
+.lengths legend{font:600 15px var(--display);margin-bottom:12px;padding:0}
+.lengths label{cursor:pointer;position:relative}
+.lengths input{position:absolute;opacity:0;inset:0}
+.lengths span{display:block;font:600 15px var(--display);padding:12px 22px;border-radius:999px;background:var(--g50);color:var(--g700);transition:background .2s,color .2s}
+.lengths label:hover span{background:var(--g100)}
+.lengths input:checked + span{background:var(--g700);color:#fff}
+.lengths input:focus-visible + span,.booker button:focus-visible{outline:3px solid var(--g300);outline-offset:2px}
+.book-note{color:var(--muted);line-height:1.6}
+.book-note a{color:var(--g700);font-weight:500;text-decoration:underline}
+.book-note:empty{display:none}
+.when{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px}
+.cal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-top strong{font:700 18px var(--display)}
+.booker button{cursor:pointer;border:0;font-family:var(--display)}
+.cal-nav{width:44px;height:44px;border-radius:50%;background:var(--g50);color:var(--g700);font-size:17px}
+.cal-nav[disabled]{opacity:.35;cursor:default}
+.cal-week,.cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.cal-week{font-size:12px;color:var(--muted);margin-bottom:8px}
+.cal-days button{aspect-ratio:1;min-width:0;padding:0;border-radius:14px;font-size:15px;font-weight:600;background:var(--g100);color:var(--g900);transition:background .2s}
+.cal-days button:hover:not([disabled]):not([aria-pressed=true]){background:#c5e5c2}
+.cal-days button[disabled]{background:none;color:#8d9b92;font-weight:400;cursor:default}
+.cal-days button[aria-pressed=true]{background:var(--g700);color:#fff}
+.zone{font-size:13px;color:var(--muted);margin-top:16px}
+.times h2{font-size:18px;letter-spacing:-.01em;line-height:44px;margin-bottom:14px}
+.time-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:400px;overflow-y:auto;padding:4px}
+.time-list button{min-height:46px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--g500);color:var(--g700);font-size:15px;font-weight:600;transition:background .2s,color .2s}
+.time-list button:hover{background:var(--g700);color:#fff}
+.details{display:flex;flex-direction:column;max-width:640px}
+.chosen{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;background:var(--g50);border-radius:18px;padding:16px 20px;margin-bottom:6px}
+.chosen strong{font:700 17px/1.4 var(--display);outline:none}
+.change{background:none;color:var(--g700);font-size:14px;font-weight:600;text-decoration:underline;padding:8px 0}
+.done h2{font-size:clamp(32px,4vw,46px);outline:none}
+.done p{margin-top:14px;line-height:1.6}
+.done-when{font:700 19px/1.5 var(--display)}
+.done-mail{color:var(--muted);overflow-wrap:anywhere}
+@media (max-width:760px){
+  .booker{padding:24px 18px;border-radius:26px}
+  .when{grid-template-columns:1fr;gap:26px}
+  .time-list{max-height:none}
+}
