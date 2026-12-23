@@ -123,7 +123,8 @@ section.block{padding:100px 0;position:relative;z-index:1}
 @keyframes marq{to{transform:translateX(-50%)}}
 
 /* clients */
-.clients{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.clients{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.clients .client{flex:0 1 calc((100% - 40px) / 3);min-width:0}
 .client{background:var(--card);border-radius:24px;height:160px;display:grid;place-items:center;padding:30px;transition:transform .4s var(--ease),box-shadow .4s}
 .client img{max-width:min(240px,82%);max-height:80px;filter:grayscale(1);opacity:.75;transition:filter .4s,opacity .4s}
 .client:hover{transform:translateY(-4px);box-shadow:0 24px 50px -26px rgba(11,74,46,.35)}
@@ -421,7 +422,8 @@ footer .bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wra
   .leaf-wrap{order:-1}
   .leaf{max-width:110px;display:block}
   .cards3,.grid6,.team{grid-template-columns:1fr}
-  .clients{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .clients{gap:12px}
+  .clients .client{flex-basis:calc((100% - 12px) / 2)}
   .client{height:110px;padding:18px}
   .visual{min-height:280px}
   .svc .txt,.contact-card,.stat{padding:32px}
