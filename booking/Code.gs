@@ -22,7 +22,7 @@ const SETTINGS = {
   bufferMinutes: 15,                   // free time kept before and after other events
   noticeHours: 4,                      // nobody can book sooner than this
   daysAhead: 30,                       // how far out people can book
-  alsoCheck: [],                       // ids of other calendars that should block times
+  alsoCheck: [],                       // other calendars that block times, as ['a@example.com', 'b@example.com']
   maxPerDay: 10,                       // most bookings accepted in one day, from everyone
   maxPerPerson: 2,                     // most upcoming bookings for one email address
 };
@@ -124,7 +124,9 @@ function busy_(from, to) {
   const busy = [];
   calendars.forEach(c => c.getEvents(from, to).forEach(ev => {
     if (ev.getTransparency() === CalendarApp.EventTransparency.TRANSPARENT) return; // marked "Free"
-    if (ev.getMyStatus() === CalendarApp.GuestStatus.NO) return;                    // declined
+    // Declined. On another calendar, what counts is that calendar's own reply, not this account's.
+    const guest = ev.getGuestByEmail(c.getId());
+    if ((guest ? guest.getGuestStatus() : ev.getMyStatus()) === CalendarApp.GuestStatus.NO) return;
     busy.push({start: ev.getStartTime().getTime(), end: ev.getEndTime().getTime()});
   }));
   return busy;

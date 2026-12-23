@@ -18,7 +18,7 @@ Every call uses the same Zoom link, so turn on the **Waiting Room** in Zoom. Oth
 Edit `SETTINGS` at the top of the script in Google, then **Deploy**, **Manage deployments**, edit, **New version**. That keeps the same URL. The defaults are weekdays 9 to 5 in the calendar's time zone, 15 minutes between events, 4 hours' notice, and 30 days ahead.
 
 - Calendar events marked "Free" and declined events don't block times. To block a day, add a "Busy" event.
-- To check more calendars, add their ids to `alsoCheck`.
+- Only the account's main calendar is checked at first. To check others shown in your Google Calendar, add their addresses to `alsoCheck`, in the copy in Google only.
 - Bookings are capped at 10 a day in total and 2 upcoming per email address, to limit abuse.
 - Deleting or moving the calendar event tells the visitor. The Zoom link stays the same.
 
