@@ -1,6 +1,7 @@
 (() => {
-  // Web app URL of booking/Code.gs (see booking/README.md). While it's empty, the page points to the contact form.
-  const API = window.BOOKING_API || '';
+  // Web app URL of booking/Code.gs (see booking/README.md).
+  const API = window.BOOKING_API ||
+    'https://script.google.com/macros/s/AKfycbwj1sRRyIgT6b9csZqcFo--gXe5i6q6lAF71nW5fA7NjgWAVIQ5wHDYChaE5sCD671v3w/exec';
 
   const root = document.getElementById('booker'), $ = s => root.querySelector(s);
   const note = $('.book-note'), lengths = $('.lengths'), when = $('.when'), form = $('form'), done = $('.done');
@@ -129,5 +130,5 @@
   });
 
   $('.zone').textContent = 'Times are in your time zone: ' + (Intl.DateTimeFormat().resolvedOptions().timeZone || 'local time').replace(/_/g, ' ');
-  if (API) load(); else fallback("Online booking isn't open yet.");
+  load();
 })();
